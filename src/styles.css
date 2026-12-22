@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --text: #1b1f1e;
+  --muted: #56605d;
+  --line: #dbe0de;
+  --accent: #1d5f50;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141817;
+    --text: #e9edeb;
+    --muted: #a3aeaa;
+    --line: #303836;
+    --accent: #83cdb9;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  max-width: 44rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 system-ui, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3rem);
+  margin: 0 0 1rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+header,
+footer {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.5rem 0;
+}
+
+footer {
+  margin-top: 4rem;
+  border-top: 1px solid var(--line);
+}
+
+.home {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+main {
+  padding-top: 3rem;
+}
+
+.lead {
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+
+.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.projects li {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.projects h3,
+.projects p {
+  margin: 0 0 0.25rem;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}

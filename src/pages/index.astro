@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { getProjects } from '../lib/projects';
+import { site } from '../site';
+
+const projects = await getProjects();
+---
+
+<Base>
+  <h1>{site.name}</h1>
+  <p class="lead">{site.intro}</p>
+
+  <h2>Projects</h2>
+  {projects.length === 0 && <p>The first projects are on their way.</p>}
+  <ul class="projects">
+    {
+      projects.map(({ id, data }) => (
+        <li>
+          <h3>
+            <a href={`/projects/${id}/`}>{data.title}</a>
+          </h3>
+          <p>{data.summary}</p>
+          <p class="meta">
+            {[data.date.getFullYear(), ...data.tags, ...(data.draft ? ['Draft'] : [])].join(', ')}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
