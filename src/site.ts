@@ -2,6 +2,6 @@
 export const site = {
   name: 'Milan Jacobs',
   description: 'Portfolio of Milan Jacobs.',
-  intro: 'TODO: one or two sentences about what you do. Edit this in src/site.ts.',
+  intro: 'new site intro to test deployments, yay.',
   links: [{ label: 'GitHub', href: 'https://github.com/matbjacobs' }],
 };
