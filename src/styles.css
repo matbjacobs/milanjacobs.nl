@@ -276,6 +276,37 @@ nav a[aria-current] {
   margin: 1.25rem;
 }
 
+.spotify {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1.25rem;
+}
+
+.spotify button {
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  background: var(--paint-ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.spotify a {
+  color: var(--paint-ink);
+}
+
+.spotify :focus-visible {
+  outline-color: var(--paint-ink);
+}
+
+.spotify iframe {
+  width: 100%;
+  border: 0;
+}
+
 .text {
   max-width: 38rem;
 }

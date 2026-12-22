@@ -6,6 +6,7 @@ export type Kind = Work['data']['kind'];
 export const kinds: Record<Kind, { label: string; color: string }> = {
   music: { label: 'Music', color: 'lilac' },
   art: { label: 'Art', color: 'poppy' },
+  events: { label: 'Events', color: 'leaf' },
   other: { label: 'Other things', color: 'marigold' },
 };
 
@@ -28,5 +29,15 @@ export async function getUsedKinds(): Promise<Kind[]> {
 
 export const colorOf = ({ data }: Work) => data.color ?? kinds[data.kind].color;
 
-export const metaOf = ({ data }: Work) =>
-  [kinds[data.kind].label, data.date.getFullYear(), ...(data.draft ? ['draft'] : [])].join(', ');
+const fullDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+
+/** The line under a title. Events show their place and full date, everything else the year. */
+export const metaOf = ({ data }: Work) => {
+  const isEvent = data.kind === 'events';
+  const eventLabel = data.place ? `Event at ${data.place}` : 'Event';
+  return [
+    isEvent ? eventLabel : (data.band ?? kinds[data.kind].label),
+    isEvent ? fullDate.format(data.date) : data.date.getUTCFullYear(),
+    ...(data.draft ? ['draft'] : []),
+  ].join(', ');
+};

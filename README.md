@@ -23,9 +23,12 @@ npm run dev
 | Field | Needed? | Notes |
 | --- | --- | --- |
 | `title`, `summary`, `date` | Yes | Newest shows first |
-| `kind` | Yes | `music`, `art` or `other` |
+| `kind` | Yes | `music`, `art`, `events` or `other` |
 | `cover` and `coverAlt` | No | An image and a short description of it |
 | `audio` | No | For example `/audio/song.mp3`, 25 MB at most |
+| `place` | No | For events, for example `Venue, City` |
+| `band` | No | Shown instead of the kind, for example `Slàbak` |
+| `spotify` | No | A track link, without anything after a `?` |
 | `color` | No | `poppy`, `marigold`, `leaf`, `lilac` or `sky` |
 | `link` | No | For example Bandcamp or SoundCloud |
 

@@ -10,7 +10,7 @@ const works = defineCollection({
     z
       .object({
         title: z.string(),
-        kind: z.enum(['music', 'art', 'other']),
+        kind: z.enum(['music', 'art', 'events', 'other']),
         date: z.coerce.date(),
         summary: z.string().max(200),
         // Image path relative to the Markdown file, e.g. ./images/painting.jpg
@@ -19,6 +19,15 @@ const works = defineCollection({
         coverAlt: z.string().optional(),
         // Path to a file in public/, e.g. /audio/song.mp3
         audio: z.string().startsWith('/audio/').optional(),
+        // Where an event takes place, e.g. Venue, City
+        place: z.string().optional(),
+        // The band or project this was made with.
+        band: z.string().optional(),
+        // A track, album or playlist link from Spotify's share menu.
+        spotify: z
+          .string()
+          .regex(/^https:\/\/open\.spotify\.com\/(track|album|playlist)\/[A-Za-z0-9]+$/)
+          .optional(),
         color: z.enum(['poppy', 'marigold', 'leaf', 'lilac', 'sky']).optional(),
         link: z.url().optional(),
         draft: z.boolean().default(false),

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
+import SpotifyPlayer from '../../components/SpotifyPlayer.astro';
 import Base from '../../layouts/Base.astro';
 import { colorOf, getWorks, metaOf } from '../../lib/works';
 
@@ -10,7 +11,7 @@ export async function getStaticPaths() {
 }
 
 const { work } = Astro.props;
-const { title, summary, cover, coverAlt, audio, link } = work.data;
+const { title, kind, summary, cover, coverAlt, audio, spotify, link } = work.data;
 const { Content } = await render(work);
 ---
 
@@ -19,7 +20,7 @@ const { Content } = await render(work);
     <h1>{title}</h1>
     <p class="meta">{metaOf(work)}</p>
     {
-      (cover || audio) && (
+      (cover || audio || spotify) && (
         <div class:list={['showcase', `color-${colorOf(work)}`]}>
           {cover && (
             <Image
@@ -31,13 +32,14 @@ const { Content } = await render(work);
             />
           )}
           {audio && <audio controls preload="metadata" src={audio} aria-label={title} />}
+          {spotify && <SpotifyPlayer url={spotify} title={title} />}
         </div>
       )
     }
     <div class="text">
       <p class="lead">{summary}</p>
       <Content />
-      {link && <p><a href={link}>See or hear more</a></p>}
+      {link && <p><a href={link}>{kind === 'events' ? 'Event page' : 'See or hear more'}</a></p>}
     </div>
   </article>
 </Base>

@@ -1,0 +1,29 @@
+---
+interface Props {
+  url: string;
+  title: string;
+}
+
+const { url, title } = Astro.props;
+const embed = url.replace('open.spotify.com/', 'open.spotify.com/embed/');
+---
+
+<div class="spotify">
+  <button type="button" data-spotify={embed} data-title={title}>Load the Spotify player</button>
+  <a href={url}>Open in Spotify</a>
+</div>
+
+<script>
+  // Nothing is requested from Spotify until the visitor asks for the player.
+  document.querySelectorAll<HTMLButtonElement>('button[data-spotify]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = button.dataset.spotify!;
+      frame.title = `Spotify player: ${button.dataset.title}`;
+      frame.height = '152';
+      frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen';
+      button.replaceWith(frame);
+      frame.focus();
+    });
+  });
+</script>
