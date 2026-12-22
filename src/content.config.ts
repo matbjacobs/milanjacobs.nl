@@ -2,19 +2,40 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Every Markdown file in src/content/projects becomes a project page.
+// Every Markdown file in src/content/works becomes a page.
 // The build fails if a file is missing a required field.
-const projects = defineCollection({
-  loader: glob({ base: './src/content/projects', pattern: '**/*.md' }),
-  schema: z.object({
-    title: z.string(),
-    summary: z.string().max(200),
-    date: z.coerce.date(),
-    tags: z.array(z.string()).default([]),
-    link: z.url().optional(),
-    repo: z.url().optional(),
-    draft: z.boolean().default(false),
-  }),
+const works = defineCollection({
+  loader: glob({ base: './src/content/works', pattern: '**/*.md' }),
+  schema: ({ image }) =>
+    z
+      .object({
+        title: z.string(),
+        kind: z.enum(['music', 'art', 'events', 'other']),
+        date: z.coerce.date(),
+        summary: z.string().max(200),
+        // Image path relative to the Markdown file, e.g. ./images/painting.jpg
+        cover: image().optional(),
+        // Describe the image for people who can't see it.
+        coverAlt: z.string().optional(),
+        // Path to a file in public/, e.g. /audio/song.mp3
+        audio: z.string().startsWith('/audio/').optional(),
+        // Where an event takes place, e.g. Venue, City
+        place: z.string().optional(),
+        // The band or project this was made with.
+        band: z.string().optional(),
+        // A track, album or playlist link from Spotify's share menu.
+        spotify: z
+          .string()
+          .regex(/^https:\/\/open\.spotify\.com\/(track|album|playlist)\/[A-Za-z0-9]+$/)
+          .optional(),
+        color: z.enum(['poppy', 'marigold', 'leaf', 'lilac', 'sky']).optional(),
+        link: z.url().optional(),
+        draft: z.boolean().default(false),
+      })
+      .refine((work) => !work.cover || work.coverAlt, {
+        message: 'Add coverAlt: a short description of the cover image.',
+        path: ['coverAlt'],
+      }),
 });
 
-export const collections = { projects };
+export const collections = { works };

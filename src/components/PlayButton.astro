@@ -1,0 +1,58 @@
+---
+interface Props {
+  src: string;
+  title: string;
+}
+
+const { src, title } = Astro.props;
+---
+
+<button class="play" type="button" data-audio={src} data-title={title} aria-label={`Play ${title}`}>
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <circle class="disc" cx="50" cy="50" r="50"></circle>
+    <circle class="progress" cx="50" cy="50" r="43" pathLength="1"></circle>
+    <path class="icon-play" d="M41 33 L69 50 L41 67 Z"></path>
+    <path class="icon-pause" d="M37 34h9v32h-9z M54 34h9v32h-9z"></path>
+  </svg>
+</button>
+
+<script>
+  // One shared player, so starting a track stops the previous one.
+  const player = new Audio();
+  let current: HTMLButtonElement | null = null;
+
+  const show = (button: HTMLButtonElement, playing: boolean) => {
+    button.classList.toggle('is-playing', playing);
+    button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${button.dataset.title}`);
+  };
+
+  const setProgress = (button: HTMLButtonElement, value: number) =>
+    button.style.setProperty('--progress', String(value));
+
+  document.querySelectorAll<HTMLButtonElement>('button[data-audio]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (current === button && !player.paused) {
+        player.pause();
+        return;
+      }
+      if (current !== button) {
+        if (current) {
+          show(current, false);
+          setProgress(current, 0);
+        }
+        current = button;
+        player.src = button.dataset.audio!;
+      }
+      player.play().catch(() => show(button, false));
+    });
+  });
+
+  player.addEventListener('play', () => current && show(current, true));
+  player.addEventListener('pause', () => current && show(current, false));
+  player.addEventListener('ended', () => current && setProgress(current, 0));
+  player.addEventListener('timeupdate', () => {
+    if (current && player.duration && !player.ended) {
+      setProgress(current, player.currentTime / player.duration);
+    }
+  });
+</script>
