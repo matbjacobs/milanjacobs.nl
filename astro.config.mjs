@@ -1,7 +1,10 @@
 import { defineConfig, fontProviders } from 'astro/config';
+import designer from './designer/integration.mjs';
 
 export default defineConfig({
   site: 'https://milanjacobs.nl',
+  // The article designer at /designer, only in `npm run dev`.
+  integrations: [designer()],
   // Images in Markdown get smaller versions for phones.
   image: { layout: 'constrained' },
   // Downloaded at build time and served from this site, not from Google.
