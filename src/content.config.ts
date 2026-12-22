@@ -10,7 +10,7 @@ const works = defineCollection({
     z
       .object({
         title: z.string(),
-        kind: z.enum(['music', 'art', 'events', 'other']),
+        kind: z.enum(['music', 'art', 'events', 'software', 'other']),
         date: z.coerce.date(),
         summary: z.string().max(200),
         // Image path relative to the Markdown file, e.g. ./images/painting.jpg
@@ -23,6 +23,8 @@ const works = defineCollection({
         place: z.string().optional(),
         // The band or project this was made with.
         band: z.string().optional(),
+        // Groups pieces under a heading on their tab. Uses the band if left out.
+        section: z.string().optional(),
         // A track, album or playlist link from Spotify's share menu.
         spotify: z
           .string()
@@ -30,6 +32,8 @@ const works = defineCollection({
           .optional(),
         color: z.enum(['poppy', 'marigold', 'leaf', 'lilac', 'sky']).optional(),
         link: z.url().optional(),
+        // Where the source code is, e.g. on GitHub
+        repo: z.url().optional(),
         draft: z.boolean().default(false),
       })
       .refine((work) => !work.cover || work.coverAlt, {

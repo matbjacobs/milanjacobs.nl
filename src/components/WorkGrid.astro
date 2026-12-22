@@ -5,9 +5,11 @@ import PlayButton from './PlayButton.astro';
 
 interface Props {
   works: Work[];
+  /** Use h3 when the grid sits under a section heading. */
+  heading?: 'h2' | 'h3';
 }
 
-const { works } = Astro.props;
+const { works, heading: Heading = 'h2' } = Astro.props;
 ---
 
 <div class="works">
@@ -21,6 +23,7 @@ const { works } = Astro.props;
               <Image
                 src={cover}
                 alt={coverAlt ?? ''}
+                layout="none"
                 widths={[400, 700, 1000]}
                 sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 50vw, 100vw"
                 loading={index < 3 ? 'eager' : 'lazy'}
@@ -29,9 +32,9 @@ const { works } = Astro.props;
             {!cover && !audio && <p>{summary}</p>}
             {audio && <PlayButton src={audio} title={title} />}
           </div>
-          <h2>
+          <Heading class="work-title">
             <a href={`/works/${work.id}/`}>{title}</a>
-          </h2>
+          </Heading>
           <p class="meta">{metaOf(work)}</p>
         </article>
       );

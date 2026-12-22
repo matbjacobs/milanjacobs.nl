@@ -5,8 +5,8 @@ date: 2026-11-28
 place: Venue, City
 summary: One sentence about the event and what you organised.
 draft: true
-# cover: ./images/poster.jpg
-# coverAlt: Describe the poster or photo here.
+cover: ./images/example-art.jpg
+coverAlt: Placeholder picture made of overlapping coloured shapes.
 # link: https://example.com/tickets
 ---
 

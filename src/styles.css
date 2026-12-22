@@ -12,6 +12,8 @@
   --leaf: #6cc48a;
   --lilac: #b9a5f2;
   --sky: #7dbdf5;
+
+  --radius: 1rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -122,6 +124,18 @@ nav a[aria-current] {
   line-height: 1.25;
 }
 
+/* Sections on a tab, such as a band */
+
+.section + .section {
+  margin-top: 2rem;
+}
+
+.section > h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+
 /* Grid of works. Images keep their own proportions, so art is never cropped. */
 
 .works {
@@ -135,24 +149,24 @@ nav a[aria-current] {
   padding-bottom: 2.5rem;
 }
 
-.work h2 {
+.work-title {
   margin: 0.75rem 0 0;
   font-size: 1.375rem;
 }
 
-.work h2 a {
+.work-title a {
   color: inherit;
   text-decoration: none;
 }
 
 /* Makes the whole tile clickable. */
-.work h2 a::after {
+.work-title a::after {
   content: '';
   position: absolute;
   inset: 0;
 }
 
-.work:hover h2 a {
+.work:hover .work-title a {
   text-decoration: underline;
 }
 
@@ -164,6 +178,8 @@ nav a[aria-current] {
 
 .media {
   position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
   color: var(--paint-ink);
 }
 
@@ -270,10 +286,32 @@ nav a[aria-current] {
   margin: 0 auto;
 }
 
+/* Songs: a small cover with the player beside it, or below it on phones. */
+.with-player {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+}
+
+.with-player img {
+  width: 100%;
+  max-height: none;
+  margin: 0;
+  border-radius: calc(var(--radius) / 2);
+}
+
+@media (min-width: 45rem) {
+  .with-player:has(img) {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
 .showcase audio {
   display: block;
-  width: calc(100% - 2.5rem);
-  margin: 1.25rem;
+  width: 100%;
 }
 
 .spotify {
@@ -281,10 +319,10 @@ nav a[aria-current] {
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 1.5rem;
-  padding: 1.25rem;
 }
 
 .spotify button {
+  border-radius: calc(var(--radius) / 2);
   padding: 0.75rem 1.25rem;
   border: 0;
   background: var(--paint-ink);
@@ -304,11 +342,132 @@ nav a[aria-current] {
 
 .spotify iframe {
   width: 100%;
+  border-radius: 0.75rem;
   border: 0;
 }
 
-.text {
+/* Articles: text stays at a readable width, pictures and wide blocks go further. */
+
+.text > * {
   max-width: 38rem;
+}
+
+.text > :is(p:has(> img), .beside, .columns) {
+  max-width: 60rem;
+  margin: 2.5rem 0;
+}
+
+.text h2 {
+  margin: 3rem 0 1rem;
+  font-size: 1.875rem;
+}
+
+.text h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.375rem;
+}
+
+.text img {
+  border-radius: calc(var(--radius) / 2);
+}
+
+/* Several images in one paragraph sit next to each other. */
+.text p:has(> img + img) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.text p > img + img,
+.text p > img:has(+ img) {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+/* Italic text in the same paragraph as an image is its caption. */
+.text p:has(> img) > em {
+  display: block;
+  flex-basis: 100%;
+  margin-top: 0.625rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-style: normal;
+}
+
+.text p:has(> img + img) > em {
+  margin-top: 0;
+}
+
+.text blockquote {
+  margin: 2.5rem 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.text .note {
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  color: var(--paint-ink);
+}
+
+.note:not([class*='color-']) {
+  background: var(--lilac);
+}
+
+.note a {
+  color: inherit;
+}
+
+:is(.note, .beside, .columns) > :first-child {
+  margin-top: 0;
+}
+
+:is(.note, .beside, .columns) > :last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 45rem) {
+  .columns {
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+
+  /* The image takes the side it's written on: first is left, last is right. */
+  .beside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .beside > * {
+    grid-column: 2;
+  }
+
+  .text .beside > p:has(> img) + * {
+    margin-top: 0;
+  }
+
+  .beside > p {
+    margin-top: 0;
+  }
+
+  .beside > p:has(> img) {
+    grid-column: 1;
+    grid-row: 1 / span 30;
+    margin: 0;
+  }
+
+  .beside:has(> p:last-child > img) > * {
+    grid-column: 1;
+  }
+
+  .beside > p:last-child:has(> img) {
+    grid-column: 2;
+  }
 }
 
 .lead {

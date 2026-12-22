@@ -7,6 +7,7 @@ export const kinds: Record<Kind, { label: string; color: string }> = {
   music: { label: 'Music', color: 'lilac' },
   art: { label: 'Art', color: 'poppy' },
   events: { label: 'Events', color: 'leaf' },
+  software: { label: 'Software', color: 'sky' },
   other: { label: 'Other things', color: 'marigold' },
 };
 
@@ -25,6 +26,43 @@ export async function getUsedKinds(): Promise<Kind[]> {
   return (Object.keys(kinds) as Kind[]).filter((kind) =>
     works.some((work) => work.data.kind === kind),
   );
+}
+
+export interface Section {
+  id: string;
+  title: string;
+  works: Work[];
+}
+
+const slugOf = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-|-$/g, '');
+
+/**
+ * Groups works by section, or by band if they have no section. Sections keep the
+ * order of the works, so the one with the newest work comes first. Works without
+ * either go last, under "More".
+ */
+export function groupBySection(works: Work[]): Section[] {
+  const sections = new Map<string, Section>();
+  const rest: Work[] = [];
+  for (const work of works) {
+    const title = work.data.section ?? work.data.band;
+    if (!title) {
+      rest.push(work);
+      continue;
+    }
+    const id = slugOf(title);
+    const section = sections.get(id) ?? { id, title, works: [] };
+    section.works.push(work);
+    sections.set(id, section);
+  }
+  const named = [...sections.values()];
+  return rest.length > 0 ? [...named, { id: 'more', title: 'More', works: rest }] : named;
 }
 
 export const colorOf = ({ data }: Work) => data.color ?? kinds[data.kind].color;

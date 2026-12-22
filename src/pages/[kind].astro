@@ -1,7 +1,7 @@
 ---
 import WorkGrid from '../components/WorkGrid.astro';
 import Base from '../layouts/Base.astro';
-import { getUsedKinds, getWorks, kinds } from '../lib/works';
+import { getUsedKinds, getWorks, groupBySection, kinds } from '../lib/works';
 import { site } from '../site';
 
 export async function getStaticPaths() {
@@ -11,9 +11,21 @@ export async function getStaticPaths() {
 const { kind } = Astro.props;
 const { label } = kinds[kind];
 const works = (await getWorks()).filter((work) => work.data.kind === kind);
+const hasSections = works.some(({ data }) => data.section ?? data.band);
 ---
 
 <Base title={label} description={`${label} by ${site.name}.`}>
   <h1>{label}</h1>
-  <WorkGrid works={works} />
+  {
+    hasSections ? (
+      groupBySection(works).map((section) => (
+        <section class="section" aria-labelledby={section.id}>
+          <h2 id={section.id}>{section.title}</h2>
+          <WorkGrid works={section.works} heading="h3" />
+        </section>
+      ))
+    ) : (
+      <WorkGrid works={works} />
+    )
+  }
 </Base>
