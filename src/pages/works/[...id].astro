@@ -11,8 +11,10 @@ export async function getStaticPaths() {
 }
 
 const { work } = Astro.props;
-const { title, kind, summary, cover, coverAlt, audio, spotify, link } = work.data;
+const { title, kind, summary, cover, coverAlt, audio, spotify, link, repo } = work.data;
 const { Content } = await render(work);
+const linkLabels: Partial<Record<typeof kind, string>> = { events: 'Event page', software: 'Try it out' };
+const hasPlayer = Boolean(audio || spotify);
 ---
 
 <Base title={title} description={summary}>
@@ -21,14 +23,16 @@ const { Content } = await render(work);
     <p class="meta">{metaOf(work)}</p>
     {
       (cover || audio || spotify) && (
-        <div class:list={['showcase', `color-${colorOf(work)}`]}>
+        <div class:list={['showcase', hasPlayer && ['with-player', `color-${colorOf(work)}`]]}>
           {cover && (
             <Image
               src={cover}
               alt={coverAlt ?? ''}
-              widths={[600, 1000, 1600]}
-              sizes="(min-width: 75rem) 72rem, 100vw"
+              layout="none"
+              widths={[400, 600, 1000, 1600]}
+              sizes={hasPlayer ? '20rem' : '(min-width: 75rem) 72rem, 100vw'}
               loading="eager"
+              style={`max-width: min(100%, ${cover.width}px)`}
             />
           )}
           {audio && <audio controls preload="metadata" src={audio} aria-label={title} />}
@@ -39,7 +43,8 @@ const { Content } = await render(work);
     <div class="text">
       <p class="lead">{summary}</p>
       <Content />
-      {link && <p><a href={link}>{kind === 'events' ? 'Event page' : 'See or hear more'}</a></p>}
+      {link && <p><a href={link}>{linkLabels[kind] ?? 'See or hear more'}</a></p>}
+      {repo && <p><a href={repo}>View the code</a></p>}
     </div>
   </article>
 </Base>

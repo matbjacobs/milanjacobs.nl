@@ -2,6 +2,8 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
   site: 'https://milanjacobs.nl',
+  // Images in Markdown get smaller versions for phones.
+  image: { layout: 'constrained' },
   // Downloaded at build time and served from this site, not from Google.
   fonts: [
     {
