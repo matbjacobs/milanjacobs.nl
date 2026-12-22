@@ -1,6 +1,6 @@
 # milanjacobs.nl
 
-Portfolio site built with [Astro](https://astro.build) and hosted on Cloudflare Workers. Merging to `main` deploys it.
+Music, art and other things by Milan Jacobs. Built with [Astro](https://astro.build) and hosted on Cloudflare Workers. Merging to `main` deploys it.
 
 ## Run it locally
 
@@ -13,11 +13,23 @@ npm run dev
 
 `npm run check` runs the type check, build and internal link check. GitHub also runs Lighthouse on every pull request.
 
-## Add a project
+## Add something you made
 
-1. Copy `src/content/projects/example-project.md`. The file name becomes the URL.
-2. Fill in the details and remove `draft: true`.
-3. Open a pull request, check the preview link, and merge.
+1. Copy one of the examples in `src/content/works/`. The file name becomes the URL.
+2. Put images in `src/content/works/images/` and audio in `public/audio/`.
+3. Fill in the details and remove `draft: true`.
+4. Open a pull request, check the preview link, and merge.
+
+| Field | Needed? | Notes |
+| --- | --- | --- |
+| `title`, `summary`, `date` | Yes | Newest shows first |
+| `kind` | Yes | `music`, `art` or `other` |
+| `cover` and `coverAlt` | No | An image and a short description of it |
+| `audio` | No | For example `/audio/song.mp3`, 25 MB at most |
+| `color` | No | `poppy`, `marigold`, `leaf`, `lilac` or `sky` |
+| `link` | No | For example Bandcamp or SoundCloud |
+
+Drafts stay off the site, but this repository is public, so anyone can still find the files here.
 
 Your name, intro and links are in `src/site.ts`.
 

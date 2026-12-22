@@ -1,5 +1,7 @@
 ---
 import '../styles.css';
+import { Font } from 'astro:assets';
+import { getUsedKinds, kinds } from '../lib/works';
 import { site } from '../site';
 
 interface Props {
@@ -10,6 +12,11 @@ interface Props {
 const { title, description = site.description } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const menu = [
+  { label: 'Everything', href: '/' },
+  ...(await getUsedKinds()).map((kind) => ({ label: kinds[kind].label, href: `/${kind}/` })),
+];
 ---
 
 <!doctype html>
@@ -25,10 +32,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    <Font cssVariable="--font-main" preload />
   </head>
   <body>
     <header>
-      <a class="home" href="/">{site.name}</a>
+      {path !== '/' && <a class="home" href="/">{site.name}</a>}
+      {
+        menu.length > 1 && (
+          <nav aria-label="Main">
+            {menu.map(({ label, href }) => (
+              <a href={href} aria-current={path === href ? 'page' : undefined}>
+                {label}
+              </a>
+            ))}
+          </nav>
+        )
+      }
     </header>
     <main>
       <slot />

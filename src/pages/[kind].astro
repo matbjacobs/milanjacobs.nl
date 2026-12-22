@@ -1,0 +1,19 @@
+---
+import WorkGrid from '../components/WorkGrid.astro';
+import Base from '../layouts/Base.astro';
+import { getUsedKinds, getWorks, kinds } from '../lib/works';
+import { site } from '../site';
+
+export async function getStaticPaths() {
+  return (await getUsedKinds()).map((kind) => ({ params: { kind }, props: { kind } }));
+}
+
+const { kind } = Astro.props;
+const { label } = kinds[kind];
+const works = (await getWorks()).filter((work) => work.data.kind === kind);
+---
+
+<Base title={label} description={`${label} by ${site.name}.`}>
+  <h1>{label}</h1>
+  <WorkGrid works={works} />
+</Base>

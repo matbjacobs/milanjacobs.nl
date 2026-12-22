@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import { colorOf, metaOf, type Work } from '../lib/works';
+import PlayButton from './PlayButton.astro';
+
+interface Props {
+  works: Work[];
+}
+
+const { works } = Astro.props;
+---
+
+<div class="works">
+  {
+    works.map((work, index) => {
+      const { title, summary, cover, coverAlt, audio } = work.data;
+      return (
+        <article class="work">
+          <div class:list={['media', `color-${colorOf(work)}`, { 'has-cover': cover }]}>
+            {cover && (
+              <Image
+                src={cover}
+                alt={coverAlt ?? ''}
+                widths={[400, 700, 1000]}
+                sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 50vw, 100vw"
+                loading={index < 3 ? 'eager' : 'lazy'}
+              />
+            )}
+            {!cover && !audio && <p>{summary}</p>}
+            {audio && <PlayButton src={audio} title={title} />}
+          </div>
+          <h2>
+            <a href={`/works/${work.id}/`}>{title}</a>
+          </h2>
+          <p class="meta">{metaOf(work)}</p>
+        </article>
+      );
+    })
+  }
+</div>
