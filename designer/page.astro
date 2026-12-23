@@ -1,0 +1,42 @@
+---
+import { Font } from 'astro:assets';
+import { kinds } from '../src/lib/works';
+import { site } from '../src/site';
+import './designer.css';
+
+const data = JSON.stringify({ kinds, siteName: site.name }).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Article designer</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--font-main" />
+  </head>
+  <body>
+    <div class="bar">
+      <h1>Article designer</h1>
+      <button type="button" id="new">New</button>
+      <button type="button" id="open">Open</button>
+      <p id="status" role="status"></p>
+      <fieldset class="switch">
+        <legend class="hidden">Preview size</legend>
+        <label><input type="radio" name="device" value="desktop" checked /><span>Desktop</span></label>
+        <label><input type="radio" name="device" value="mobile" /><span>Mobile</span></label>
+      </fieldset>
+      <button type="button" id="export" class="primary">Export</button>
+    </div>
+    <main>
+      <div id="panel"></div>
+      <div id="stage"><iframe id="preview" title="Preview"></iframe></div>
+    </main>
+    <dialog id="dialog"></dialog>
+    <script type="application/json" id="data" set:html={data} />
+    <script>
+      import './client';
+    </script>
+  </body>
+</html>

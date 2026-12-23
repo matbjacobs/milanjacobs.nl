@@ -352,7 +352,7 @@ nav a[aria-current] {
   max-width: 38rem;
 }
 
-.text > :is(p:has(> img), .beside, .columns) {
+.text > :is(p:has(> img), .beside, .columns, .picture) {
   max-width: 60rem;
   margin: 2.5rem 0;
 }
@@ -369,6 +369,27 @@ nav a[aria-current] {
 
 .text img {
   border-radius: calc(var(--radius) / 2);
+}
+
+/* A smaller picture: <div class="picture medium"> or "picture small", plus center or right. */
+.picture > p {
+  margin: 0;
+}
+
+.picture.medium > p {
+  max-width: 38rem;
+}
+
+.picture.small > p {
+  max-width: 20rem;
+}
+
+.picture.center > p {
+  margin-inline: auto;
+}
+
+.picture.right > p {
+  margin-left: auto;
 }
 
 /* Several images in one paragraph sit next to each other. */
@@ -438,9 +459,21 @@ nav a[aria-current] {
   /* The image takes the side it's written on: first is left, last is right. */
   .beside {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: var(--image, 1fr) 1fr;
     column-gap: 2.5rem;
     align-items: start;
+  }
+
+  .beside:has(> p:last-child > img) {
+    grid-template-columns: 1fr var(--image, 1fr);
+  }
+
+  .image-small {
+    --image: 0.5fr;
+  }
+
+  .image-large {
+    --image: 2fr;
   }
 
   .beside > * {

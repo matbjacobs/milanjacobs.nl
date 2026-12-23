@@ -99,6 +99,12 @@ This text goes next to the image. Put the image last to get it on the right.
 </div>
 ```
 
+### Designing an article
+
+`npm run dev` also has an article designer at http://localhost:4321/designer/, with a desktop and mobile preview. It isn't part of the live site. **Export** gives you the `.md` file, plus any new pictures, to put in `src/content/works/` and `src/content/works/images/`.
+
+The code is in `designer/`. If you change the fields in `src/content.config.ts` or the page in `src/pages/works/`, update the designer too.
+
 ### Drafts
 
 Drafts stay off the site, but this repository is public, so anyone can still find the files here. :)

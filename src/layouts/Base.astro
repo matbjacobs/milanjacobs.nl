@@ -54,6 +54,7 @@ const menu = [
     </main>
     <footer>
       {site.links.map((link) => <a href={link.href}>{link.label}</a>)}
+      {import.meta.env.DEV && <a href="/designer/">Article designer</a>}
     </footer>
   </body>
 </html>
