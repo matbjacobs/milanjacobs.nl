@@ -11,13 +11,17 @@ export const kinds: Record<Kind, { label: string; color: string }> = {
   other: { label: 'Other things', color: 'marigold' },
 };
 
-/** Everything, newest first. Drafts only appear in local development. */
+const addedOn = ({ data }: Work) => (data.added ?? data.date).valueOf();
+
+/** Everything, last added first, then by date. Drafts only appear in local development. */
 export async function getWorks(): Promise<Work[]> {
   const works = await getCollection(
     'works',
     ({ data }) => import.meta.env.DEV || !data.draft,
   );
-  return works.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return works.sort(
+    (a, b) => addedOn(b) - addedOn(a) || b.data.date.valueOf() - a.data.date.valueOf(),
+  );
 }
 
 /** The kinds that have something to show, so the menu never leads to an empty page. */

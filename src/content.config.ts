@@ -12,6 +12,8 @@ const works = defineCollection({
         title: z.string(),
         kind: z.enum(['music', 'art', 'events', 'software', 'other']),
         date: z.coerce.date(),
+        // When it was put on the site. Decides the order; uses the date if left out.
+        added: z.coerce.date().optional(),
         summary: z.string().max(200),
         // Image path relative to the Markdown file, e.g. ./images/painting.jpg
         cover: image().optional(),

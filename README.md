@@ -45,7 +45,8 @@ Open a pull request on GitHub, look at Cloudflare's preview link, and merge once
 
 | Field | Needed? | Notes |
 | --- | --- | --- |
-| `title`, `summary`, `date` | Yes | Newest shows first |
+| `title`, `summary`, `date` | Yes | For events, `date` is the day of the event |
+| `added` | No | The day you put it on the site. Last added shows first. Uses `date` if left out |
 | `kind` | Yes | `music`, `art`, `events`, `software` or `other`. Decides the tab |
 | `cover` and `coverAlt` | No | The picture on the tile, and a short description of it. They go together |
 | `audio` | No | For example `/audio/song.mp3`, 25 MB at most |

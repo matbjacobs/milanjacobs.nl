@@ -35,6 +35,8 @@ export interface Meta {
   title: string;
   kind: string;
   date: string;
+  /** When it was put on the site. Decides the order. */
+  added: string;
   summary: string;
   band: string;
   section: string;
@@ -69,6 +71,7 @@ export const emptyMeta = (date: string): Meta => ({
   title: '',
   kind: 'other',
   date,
+  added: date,
   summary: '',
   band: '',
   section: '',
@@ -158,8 +161,8 @@ export function metaToYaml(meta: Meta): string {
   for (const [key, value] of Object.entries(meta)) {
     if (key === 'draft') {
       if (value) lines.push('draft: true');
-    } else if (key === 'date') {
-      lines.push(`date: ${value}`);
+    } else if (key === 'date' || key === 'added') {
+      if (value) lines.push(`${key}: ${value}`);
     } else if (oneLine(String(value)) && !(key === 'coverAlt' && !meta.cover)) {
       lines.push(`${key}: ${yamlText(oneLine(String(value)))}`);
     }
@@ -289,12 +292,12 @@ export function parseBody(body: string): BlockContent[] {
 }
 
 export function parseMeta(frontmatter: Record<string, unknown>, today: string): Meta {
-  const meta = emptyMeta(today);
+  const meta = { ...emptyMeta(today), added: '' };
   for (const key of Object.keys(meta) as (keyof Meta)[]) {
     const value = frontmatter[key];
     if (key === 'draft') meta.draft = value === true;
     else if (value !== undefined && value !== null) {
-      meta[key] = key === 'date' ? new Date(value as string).toISOString().slice(0, 10) : String(value);
+      meta[key] = key === 'date' || key === 'added' ? new Date(value as string).toISOString().slice(0, 10) : String(value);
     }
   }
   return meta;
