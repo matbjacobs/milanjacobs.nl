@@ -1,6 +1,8 @@
 ---
 import '../styles.css';
-import { Font } from 'astro:assets';
+import { Font, Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import ThemeSwitch from '../components/ThemeSwitch.astro';
 import { getUsedKinds, kinds } from '../lib/works';
 import { site } from '../site';
 
@@ -17,6 +19,10 @@ const menu = [
   { label: 'Everything', href: '/' },
   ...(await getUsedKinds()).map((kind) => ({ label: kinds[kind].label, href: `/${kind}/` })),
 ];
+// The logo sits in the middle, with half of the menu on each side.
+const half = Math.ceil(menu.length / 2);
+const left = menu.slice(0, half);
+const right = menu.slice(half);
 ---
 
 <!doctype html>
@@ -27,7 +33,8 @@ const menu = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -36,18 +43,28 @@ const menu = [
   </head>
   <body>
     <header>
-      {path !== '/' && <a class="home" href="/">{site.name}</a>}
-      {
-        menu.length > 1 && (
-          <nav aria-label="Main">
-            {menu.map(({ label, href }) => (
-              <a href={href} aria-current={path === href ? 'page' : undefined}>
-                {label}
-              </a>
-            ))}
-          </nav>
-        )
-      }
+      <nav aria-label="Main">
+        <div class="links">
+          {left.map(({ label, href }) => (
+            <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </div>
+        <a class="home" href="/" aria-label={site.name}>
+          <Image
+            src={logo}
+            alt=""
+            layout="none"
+            widths={[120, 240, 480, 720]}
+            sizes="clamp(7.5rem, 21vw, 15rem)"
+            loading="eager"
+          />
+        </a>
+        <div class="links">
+          {right.map(({ label, href }) => (
+            <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </div>
+      </nav>
     </header>
     <main>
       <slot />
@@ -55,6 +72,16 @@ const menu = [
     <footer>
       {site.links.map((link) => <a href={link.href}>{link.label}</a>)}
       {import.meta.env.DEV && <a href="/designer/">Article designer</a>}
+      <p>website by {site.name} (duh)</p>
     </footer>
+    <ThemeSwitch />
   </body>
 </html>
+
+<script>
+  // The logo shrinks as the page scrolls. The sizes are in styles.css.
+  const update = () =>
+    document.body.style.setProperty('--scrolled', `${Math.max(0, window.scrollY)}px`);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+</script>

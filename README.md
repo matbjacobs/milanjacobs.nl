@@ -53,7 +53,7 @@ Open a pull request on GitHub, look at Cloudflare's preview link, and merge once
 | `band` | No | Shown instead of the kind, for example `Slàbak` |
 | `section` | No | Heading to group it under on its tab. Uses `band` if left out |
 | `spotify` | No | A track link, without anything after a `?` |
-| `color` | No | Tile colour if there's no cover: `poppy`, `marigold`, `leaf`, `lilac` or `sky` |
+| `color` | No | Shade of grey for the tile if there's no cover, dark to light: `poppy`, `leaf`, `lilac`, `marigold` or `sky` |
 | `link` | No | For example Bandcamp, tickets or a live demo |
 | `repo` | No | Link to the source code |
 | `draft` | No | `true` keeps it off the site |
