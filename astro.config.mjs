@@ -11,7 +11,7 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Familjen Grotesk',
+      name: 'Inter',
       cssVariable: '--font-main',
       weights: ['400 700'],
       styles: ['normal'],

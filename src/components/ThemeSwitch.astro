@@ -1,0 +1,32 @@
+---
+// Looks like a dark/light switch, but the site is always dark.
+---
+
+<div class="theme">
+  <p class="theme-message" role="status"></p>
+  <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Light mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
+    </svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.5"></circle>
+      <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path>
+    </svg>
+  </button>
+</div>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.theme-switch')!;
+  const message = document.querySelector<HTMLElement>('.theme-message')!;
+  let timers: number[] = [];
+
+  button.addEventListener('click', () => {
+    timers.forEach(clearTimeout);
+    button.setAttribute('aria-checked', 'true');
+    message.textContent = 'really? no, just no...';
+    timers = [
+      window.setTimeout(() => button.setAttribute('aria-checked', 'false'), 900),
+      window.setTimeout(() => (message.textContent = ''), 3500),
+    ];
+  });
+</script>

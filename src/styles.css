@@ -1,28 +1,19 @@
 :root {
-  color-scheme: light dark;
-  --wall: #edeff5;
-  --ink: #1b1a4b;
-  --muted: #55587f;
-  --link: #2b3fd6;
+  color-scheme: dark; /* Always. See ThemeSwitch.astro. */
+  --wall: #111;
+  --ink: #f2f2f2;
+  --muted: #a6a6a6;
+  --link: #f2f2f2;
 
-  /* Paints. Each piece uses one, always with --paint-ink on top. */
-  --paint-ink: #1b1a4b;
-  --poppy: #ff7a5c;
-  --marigold: #f7be3b;
-  --leaf: #6cc48a;
-  --lilac: #b9a5f2;
-  --sky: #7dbdf5;
+  /* Paints: all greys, darkest to lightest. Each piece uses one, always with --paint-ink on top. */
+  --paint-ink: #111;
+  --poppy: #c2c2c2;
+  --leaf: #cecece;
+  --lilac: #dadada;
+  --marigold: #e4e4e4;
+  --sky: #ededed;
 
   --radius: 1rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --wall: #17173d;
-    --ink: #ecedfa;
-    --muted: #a9acd6;
-    --link: #a9b5ff;
-  }
 }
 
 * {
@@ -59,8 +50,10 @@ h3 {
 
 h1 {
   margin: 0 0 1.5rem;
-  font-size: clamp(2.5rem, 7vw, 4.5rem);
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: center;
 }
 
 img {
@@ -71,31 +64,79 @@ img {
 
 /* Header and footer */
 
-header,
 footer,
-nav {
+.links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
 }
 
+/* Stays in view. Pages scroll underneath it. */
 header {
-  justify-content: space-between;
-  padding: 1.5rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.75rem 0;
+  background: var(--wall);
 }
 
+/* Links to a section stop below the header. */
+html {
+  scroll-padding-top: 8rem;
+}
+
+/* Room for the big logo, which hangs out below the header. */
+header + main {
+  padding-top: calc((var(--logo-big) - var(--logo-small)) * var(--logo-ratio) + 2rem);
+}
+
+/* The space at the bottom keeps the text clear of the dark/light switch. */
 footer {
-  padding: 5rem 0 2rem;
+  padding: 5rem 0;
 }
 
-.home,
+footer p {
+  margin: 0 0 0 auto;
+  color: var(--muted);
+}
+
+/* The logo in the middle, links on both sides. It starts big and shrinks into the
+   header, exactly as fast as the page scrolls, so it never covers the text below it. */
+body {
+  --logo-small: 4rem;
+  --logo-big: clamp(7.5rem, 21vw, 15rem);
+  --logo-ratio: 0.93125; /* height / width of logo.png */
+  --logo-width: max(
+    var(--logo-small),
+    var(--logo-big) - var(--scrolled, 0px) / var(--logo-ratio)
+  );
+}
+
+nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: clamp(0.5rem, 2.5vw, 2rem);
+  align-items: center;
+}
+
+/* Level with the middle of the logo. */
+.links {
+  transform: translateY(calc((var(--logo-width) - var(--logo-small)) * var(--logo-ratio) / 2));
+}
+
+.links:first-child {
+  justify-content: flex-end;
+}
+
+/* Always as tall as the small logo. A bigger one hangs out below the header. */
+.home {
+  width: var(--logo-width);
+  height: calc(var(--logo-small) * var(--logo-ratio));
+}
+
 nav a {
   color: inherit;
   text-decoration: none;
-}
-
-.home {
-  font-weight: 700;
 }
 
 nav a:hover,
@@ -104,24 +145,120 @@ nav a[aria-current] {
   text-decoration-thickness: 0.15em;
 }
 
+@media (max-width: 44.99rem) {
+  .links {
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 1rem;
+  }
+
+  .links:first-child {
+    align-items: flex-end;
+  }
+}
+
+/* The dark/light switch that doesn't switch */
+
+.theme {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.theme-message {
+  margin: 0;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--wall);
+  font-size: 1rem;
+}
+
+/* Not display: none, or screen readers may miss the message. */
+.theme-message:empty {
+  padding: 0;
+}
+
+.theme-switch {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 4rem;
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--muted);
+  border-radius: 2rem;
+  background: var(--wall);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.theme-switch svg {
+  z-index: 1;
+  width: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The knob, under the icons. */
+.theme-switch::before {
+  content: '';
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.25s;
+}
+
+.theme-switch[aria-checked='true']::before {
+  transform: translateX(1.75rem);
+}
+
+/* The icon on the knob is dark. */
+.theme-switch[aria-checked='false'] svg:first-child,
+.theme-switch[aria-checked='true'] svg:last-child {
+  color: var(--wall);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch::before {
+    transition: none;
+  }
+}
+
 /* Homepage */
 
 .hero {
-  padding: clamp(2rem, 7vw, 6rem) 0 clamp(2.5rem, 6vw, 5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
 }
 
 .hero h1 {
-  margin: 0 0 0.25em -0.04em;
-  font-size: clamp(3.5rem, 14vw, 11rem);
-  line-height: 0.88;
-  letter-spacing: -0.055em;
+  margin: 0 0 0.25em;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 .hero p {
-  margin: 0;
-  max-width: 24ch;
-  font-size: clamp(1.375rem, 3vw, 2rem);
-  line-height: 1.25;
+  margin: 0 auto;
+  max-width: 48ch;
+  text-wrap: balance;
+  color: var(--muted);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.4;
 }
 
 /* Sections on a tab, such as a band */
@@ -181,6 +318,25 @@ nav a[aria-current] {
   overflow: hidden;
   border-radius: var(--radius);
   color: var(--paint-ink);
+}
+
+/* Covers are grey on the tiles until you hover. On phones and touch screens, which
+   can't hover, they're always in colour. */
+@media (hover: hover) and (min-width: 45rem) {
+  .media img {
+    filter: grayscale(1);
+    transition: filter 0.3s;
+  }
+
+  .work:is(:hover, :has(:focus-visible)) .media img {
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media img {
+    transition: none;
+  }
 }
 
 .media:not(.has-cover) {
@@ -268,6 +424,14 @@ nav a[aria-current] {
 
 .detail {
   padding-top: clamp(1rem, 4vw, 3rem);
+}
+
+header + main > .detail {
+  padding-top: 0;
+}
+
+.detail > .meta {
+  text-align: center;
 }
 
 .detail h1 {
